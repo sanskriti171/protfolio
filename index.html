@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lab="wet">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧬 <BioCoder /> | Microbiology & Bioinformatics Portfolio</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Portfolio of a 4th-year Microbiology student bridging the gap between Wet Lab biological research and Dry Lab computational biology / vibe coding.">
+  <meta name="keywords" content="microbiology, bioinformatics, portfolio, python, biopython, molecular biology, sequencing, wet lab, dry lab, coding student">
+  <meta name="author" content="Microbiology & Bioinformatics Student">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       Header & Navigation
+       ========================================================================== -->
+  <header>
+    <div class="header-container">
+      <a href="#" class="logo" id="site-logo">
+        <span>🧬</span> &lt;BioCoder /&gt;
+      </a>
+      
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#spotlight">Skills</a></li>
+          <li><a href="#resume">Timeline</a></li>
+          <li><a href="#contact">Lab Request</a></li>
+        </ul>
+      </nav>
+      
+      <div class="controls">
+        <!-- Lab Environment Sliding Selector -->
+        <div class="lab-toggle-container" aria-label="Toggle Lab Environment">
+          <div class="lab-toggle-slider"></div>
+          <button class="lab-toggle-btn active" id="lab-toggle-wet" aria-pressed="true">
+            🧪 Wet Lab
+          </button>
+          <button class="lab-toggle-btn" id="lab-toggle-dry" aria-pressed="false">
+            💻 Dry Lab
+          </button>
+        </div>
+
+        <!-- Light/Dark Mode Switcher -->
+        <button class="switch-btn" id="theme-toggle" aria-label="Toggle Light/Dark Theme">
+          ☀️
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       Hero Section
+       ========================================================================== -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="wet-highlight">🔬 Culturing Organisms</span>
+            <span class="dry-highlight" style="display: none;">💻 Aligning DNA Sequences</span>
+            <span>&amp; Vibe Coding</span>
+          </div>
+          <h1 class="hero-title">
+            Bridging <br>
+            <span>Wet Lab</span> &amp; <span>Dry Lab</span>
+          </h1>
+          <p class="hero-desc">
+            I am a 4th-year **BSc Microbiology** student. I explore molecular systems on petri dishes, then analyze genomic data using **Python, bioinformatics tools**, and rapid **vibe coding**.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">🧪 Request Collaboration</a>
+            <a href="#resume" class="btn btn-secondary">Explore Timeline</a>
+          </div>
+        </div>
+        
+        <!-- Interactive Visualizer (Canvas Petri Dish) -->
+        <div class="hero-visualizer">
+          <div class="petri-dish-rim"></div>
+          <canvas id="hero-canvas"></canvas>
+          <div class="visualizer-hint">
+            👆 <span>Click dish to inoculate cells/code</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Wet vs Dry Spotlight Section
+       ========================================================================== -->
+  <section class="spotlight" id="spotlight">
+    <div class="container">
+      <h2 class="section-title">Laboratory Skills</h2>
+      <div class="spotlight-grid">
+        
+        <!-- Wet Lab Spotlight -->
+        <div class="spotlight-card wet-card">
+          <div class="spotlight-icon-wrapper">🔬</div>
+          <h3>Wet Lab: Microbiology</h3>
+          <p>Practical laboratory experiments, culturing protocols, and biological assay preparation.</p>
+          
+          <div class="spotlight-skills-list" id="wet-skills-container">
+            <!-- Dynamically populated or statically listed and updated by JS -->
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">
+                <span>Bacterial Culturing &amp; Isolation</span>
+                <span>90%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" style="width: 90%;"></div>
+              </div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">
+                <span>Media Formulation &amp; Autoclaving</span>
+                <span>85%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" style="width: 85%;"></div>
+              </div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">
+                <span>PCR &amp; Gel Electrophoresis</span>
+                <span>75%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" style="width: 75%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Dry Lab Spotlight -->
+        <div class="spotlight-card dry-card">
+          <div class="spotlight-icon-wrapper">💻</div>
+          <h3>Dry Lab: Bioinformatics &amp; Code</h3>
+          <p>Computational biology, sequence alignment pipelines, script writing, and web sandbox interfaces.</p>
+          
+          <!-- Interactive Terminal box demonstrating a Python parser code block -->
+          <div class="terminal-window">
+            <div class="terminal-header">
+              <span class="terminal-dot dot-red"></span>
+              <span class="terminal-dot dot-yellow"></span>
+              <span class="terminal-dot dot-green"></span>
+              <span class="terminal-title">seq_parser.py</span>
+            </div>
+            <div class="terminal-body">
+              <pre><code>from Bio import SeqIO
+
+# Parse local FASTA record
+for record in SeqIO.parse("isolate.fasta", "fasta"):
+    gc = sum(1 for b in record.seq if b in "GC") / len(record.seq) * 100
+    print(f"ID: {record.id} | GC%: {gc:.2f}%")</code></pre>
+            </div>
+          </div>
+
+          <div class="spotlight-skills-list" id="dry-skills-container">
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">
+                <span>Sequence Alignment (BLAST / NCBI)</span>
+                <span>80%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" style="width: 80%;"></div>
+              </div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">
+                <span>Python &amp; Biopython Scripting</span>
+                <span>70%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" style="width: 70%;"></div>
+              </div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label">
+                <span>Vibe Coding &amp; Web Prototyping</span>
+                <span>85%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" style="width: 85%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Interactive Timeline Section
+       ========================================================================== -->
+  <section class="resume" id="resume">
+    <div class="container">
+      <h2 class="section-title">Interactive Resume</h2>
+      
+      <!-- Filter Controls -->
+      <div class="resume-filters">
+        <button class="filter-btn active" data-filter="all">All milestones</button>
+        <button class="filter-btn" data-filter="education">🔬 Education</button>
+        <button class="filter-btn" data-filter="wet-lab">🧪 Wet Lab</button>
+        <button class="filter-btn" data-filter="dry-lab">💻 Dry Lab</button>
+      </div>
+      
+      <!-- Rendered Timeline -->
+      <div class="timeline" id="timeline-container">
+        <!-- Rendered dynamically by components/resume.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Contact Section (Lab Sheet)
+       ========================================================================== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2 class="section-title">Lab Submission</h2>
+      <div class="contact-container">
+        
+        <div class="contact-info">
+          <h3>Let's Collaborate</h3>
+          <p>
+            Whether you want to discuss a bioinformatics analysis pipeline, talk bacterial microbiology assays, or inspect some vibe coding projects, feel free to drop a message!
+          </p>
+          
+          <div class="contact-details">
+            <div class="contact-method">
+              <div class="contact-icon">📧</div>
+              <div>
+                <strong>Email Address</strong>
+                <p><a href="mailto:your.email@example.com" style="color: var(--text-secondary); text-decoration: none;">your.email@example.com</a></p>
+              </div>
+            </div>
+            <div class="contact-method">
+              <div class="contact-icon">📍</div>
+              <div>
+                <strong>Location</strong>
+                <p>University Campus Laboratories</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social media nodes -->
+          <div class="contact-socials">
+            <a href="https://github.com" target="_blank" class="social-link" aria-label="GitHub Profile">
+              <!-- SVG icon for Github -->
+              <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" class="social-link" aria-label="LinkedIn Profile">
+              <!-- SVG icon for Linkedin -->
+              <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Lab Order styled Contact Form -->
+        <div class="lab-order-sheet">
+          <form id="lab-contact-form" class="contact-form" novalidate>
+            <div class="form-group">
+              <label for="requester-name" class="form-label">Requester Name *</label>
+              <input type="text" id="requester-name" class="form-input" placeholder="e.g. Dr. Jane Doe" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="requester-email" class="form-label">Contact Email *</label>
+              <input type="email" id="requester-email" class="form-input" placeholder="name@domain.com" required>
+            </div>
+            
+            <div class="form-group-full">
+              <label for="colony-topic" class="form-label">Specimen Category / Project Type</label>
+              <select id="colony-topic" class="form-input">
+                <option value="bioinformatics">Dry Lab: Bioinformatics Pipeline Analysis</option>
+                <option value="microbiology">Wet Lab: Bacterial Growth / Assays</option>
+                <option value="vibe-coding">Vibe Coding / Interactive UI build</option>
+                <option value="general">General Lab Inquiry / Collaboration</option>
+              </select>
+            </div>
+            
+            <div class="form-group-full">
+              <label for="requester-notes" class="form-label">Requester Lab Notes / Message *</label>
+              <textarea id="requester-notes" class="form-input" placeholder="Detail your project goals or inquiry notes here..." required></textarea>
+            </div>
+
+            <!-- Validation and Success Status -->
+            <div id="form-status-message" class="form-status"></div>
+            
+            <div class="form-group-full" style="text-align: right; margin-top: 0.5rem;">
+              <button type="submit" class="btn btn-primary">🧪 Register Specimen</button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Footer
+       ========================================================================== -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026. Handcrafted through 🧬 <span>Microbiology</span> &amp; 💻 <span>Vibe Coding</span>.</p>
+    </div>
+  </footer>
+
+  <!-- App Entry Module -->
+  <script type="module" src="main.js"></script>
+</body>
+</html>
